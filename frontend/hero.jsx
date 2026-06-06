@@ -34,7 +34,7 @@ export default function Hero() {
       <div className={`${styles.left} reveal-left`}>
         <div className={styles.eyebrow}>
           <PulseDot color="#4ADE80" />
-          Software &amp; AI Engineer · Available for hire
+          Software &amp; AI Engineer · Open to Opportunities
         </div>
         <h1 className={styles.name}>
           Kemigisa<br />
