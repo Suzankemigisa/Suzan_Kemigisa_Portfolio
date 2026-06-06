@@ -75,7 +75,9 @@ export default function Footer({ onSecretClick }) {
             <LinkedInIcon />
           </a>
           <a
-            href="mailto:Kemigisa32@gmail.com"
+            href="https://mail.google.com/mail/?view=cm&to=Kemigisa32@gmail.com"
+            target="_blank"
+            rel="noreferrer"
             className={`${styles.iconLink} ${styles.email}`}
             title="Email"
             aria-label="Email"
