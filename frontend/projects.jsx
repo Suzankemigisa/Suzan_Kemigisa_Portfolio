@@ -4,6 +4,30 @@ import { useAdmin } from './app.jsx'
 
 const BASE_PROJECTS = [
   {
+    icon: '🩺', color: 'gold', featured: true,
+    title: 'Larson Clinical Audit System',
+    desc: 'Multi-tenant clinical audit platform for healthcare organisations: configurable audit forms, findings and follow-up tracking, support tickets, branded PDF/Excel reports, and role-based access. Led the UI redesign across setup, reports, activity dashboards, and login, using a consistent design system and reusable components.',
+    stack: ['Remix', 'React', 'TypeScript', 'Tailwind CSS', 'Radix UI', 'Prisma', 'PostgreSQL', 'Recharts'],
+  },
+  {
+    icon: '⚡', color: 'purple',
+    title: 'Ronexa Carelon',
+    desc: 'Prior-authorisation platform with a Remix operations UI and a FastAPI backend. Restate-driven workers automate submissions to the Carelon provider portal. Contributed to the platform as part of the Reveloop team.',
+    stack: ['Remix', 'FastAPI', 'Restate', 'Playwright', 'MongoDB', 'PostgreSQL', 'LLM Orchestration'],
+  },
+  {
+    icon: '🔗', color: 'teal',
+    title: 'Ronexa Cohere',
+    desc: 'Sister prior-authorisation platform for the Cohere provider portal, with the same durable-workflow and portal-automation architecture. Contributed to the platform as part of the Reveloop team.',
+    stack: ['Remix', 'FastAPI', 'Restate', 'Playwright', 'MongoDB', 'PostgreSQL', 'LLM Orchestration'],
+  },
+  {
+    icon: '🏥', color: 'rose',
+    title: 'WellMed Prior-Auth Automation',
+    desc: 'Prior-authorisation automation built on a reusable portal-automation framework: HAR-compiled portal contracts, a deterministic executor, Restate durable workflows, a MongoDB case store, and email alerts on case failure. Contributed to the framework and the WellMed workflow as part of the Reveloop team.',
+    stack: ['Python', 'Restate', 'MongoDB', 'Playwright', 'LLM Orchestration', 'Microsoft Graph'],
+  },
+  {
     icon: '💎',
     color: 'gold',
     featured: true,

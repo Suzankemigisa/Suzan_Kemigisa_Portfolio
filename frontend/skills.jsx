@@ -10,6 +10,7 @@ const categories = [
       { name: 'Prompt Engineering',       pct: 93 },
       { name: 'AI Agents & Memory',       pct: 88 },
       { name: 'LangSmith / Evals',        pct: 80 },
+      { name: 'LLM Orchestration', pct: 88 },
     ],
   },
   {
@@ -21,6 +22,7 @@ const categories = [
       { name: 'REST APIs / SSE Streaming', pct: 88 },
       { name: 'Docker / Render / Vercel',  pct: 80 },
       { name: 'pytest / unittest',         pct: 85 },
+      { name: 'MongoDB', pct: 80 },
     ],
   },
   {
@@ -32,6 +34,7 @@ const categories = [
       { name: 'Tailwind CSS',     pct: 90 },
       { name: 'HTML / CSS',       pct: 95 },
       { name: 'Streamlit',        pct: 86 },
+      { name: 'Remix / React Router', pct: 85 },
     ],
   },
   {

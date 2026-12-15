@@ -4,6 +4,19 @@ import styles from './experience.module.css'
 const sections = {
   work: [
     {
+      company: 'Reveloop Tech Systems',
+      period: 'Jun 2026 – Present',
+      role: 'Junior Software Developer · Full-time',
+      location: 'Kampala, Uganda',
+      bullets: [
+        'Contribute to production healthcare applications using Remix, React Router, and TypeScript.',
+        'Redesigned the Larson Clinical Audit System UI: setup, reports, activity dashboards, and login.',
+        'Contributed to Ronexa prior-authorisation platforms (Carelon and Cohere): portal automation, LLM orchestration, and MongoDB-backed case sync.',
+        'Work with a cross-functional team through code reviews, PRs, and shared delivery targets.',
+      ],
+      tags: ['Remix', 'React Router', 'TypeScript', 'MongoDB', 'LLM Orchestration'],
+    },
+    {
       company: 'Codveda Technologies',
       period: 'Nov 2025 – Feb 2026',
       role: 'Web Developer · Internship',
@@ -66,9 +79,19 @@ const sections = {
   ],
   education: [
     {
+      company: 'University of the People',
+      period: 'Sep 2026 – Present',
+      role: 'BSc Computer Science',
+      location: 'Online',
+      bullets: [
+        'Pursuing a Bachelor of Science in Computer Science alongside full-time work.',
+      ],
+      tags: ['Computer Science', 'Algorithms', 'Software Engineering'],
+    },
+    {
       company: 'Turing College',
-      period: '2025 – Present',
-      role: 'AI Engineering Programme',
+      period: '2025 – July 202',
+      role: 'Software and AI Engineering Programme',
       location: 'Online · Expected completion 2026',
       bullets: [
         'Intensive programme covering core programming, AI engineering, and real-world software development.',
@@ -83,12 +106,12 @@ const sections = {
     {
       company: 'Moringa School',
       period: '2026',
-      role: 'Agentic AI — Completed 2026',
+      role: 'Generative AI Certification — Completed 2026',
       location: 'Online',
       bullets: [
-        'Completed an intensive Agentic AI specialisation covering modern agent architectures and real-world deployment.',
+        'Completed an intensive Generative AI certification covering LLMs, prompt engineering, and agent-based applications.',
       ],
-      tags: ['Agentic AI', 'LLM Agents'],
+      tags: ['Generative AI', 'LLMS'],
     },
     {
       company: 'Refactory Academy',
