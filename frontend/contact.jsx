@@ -42,10 +42,10 @@ export default function Contact() {
 
   const sideLinks = [
     {
-      href: 'mailto:kemigisasuzan@gmail.com',
+      href: 'mailto:kemigisa32@gmail.com',
       icon: '✉',
       label: 'Email',
-      val: 'kemigisasuzan@gmail.com',
+      val: 'kemigisa32@gmail.com',
       color: null,
     },
     {
