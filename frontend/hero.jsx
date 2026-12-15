@@ -5,7 +5,7 @@ import { useAdmin } from './app.jsx'
 // ── Static public assets ────────────────────────────────────────────────────
 // Files live in frontend/public/ — no backend needed
 const PHOTO_SRC = '/Kemigisa_Suzan.jpg'
-const CV_SRC    = '/CV_Kemigisa_Suzan.pdf?v=2'
+const CV_SRC    = '/Kemigisa_Suzan.CV.pdf?v=2'
 
 const stats = [
   { val: '10+', label: 'Projects shipped', sub: 'Production & portfolio' },
