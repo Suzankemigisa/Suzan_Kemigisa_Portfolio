@@ -102,9 +102,9 @@ export default function Hero() {
 
         <div className={styles.featCard} id="latestProjectCard">
           <div className={styles.featLabel}>Latest project</div>
-          <div className={styles.featTitle} id="hero-latest-title">FinAdvisor AI</div>
+          <div className={styles.featTitle} id="hero-latest-title">Larson Clinical Audit System</div>
           <div className={styles.featSub} id="hero-latest-sub">
-            LangGraph agent · 4 LLM providers · RAG · 17 languages
+            UI redesign · Remix · TypeScript · Tailwind · Radix UI
           </div>
         </div>
 
