@@ -62,7 +62,7 @@ export default function Contact() {
       live: true,
     },
     {
-      href: 'https://github.com/Susankemigisa',
+      href: 'https://github.com/Suzankemigisa',
       icon: '⌥',
       label: 'GitHub',
       val: 'Susankemigisa',

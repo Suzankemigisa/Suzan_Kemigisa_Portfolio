@@ -144,7 +144,7 @@ def send_email(form: ContactForm) -> None:
         </div>
         <p style="color:#A89FC0;line-height:1.8">
           While you wait, feel free to check out my work on 
-          <a href="https://github.com/Susankemigisa" style="color:#9D7FEA">GitHub</a> or connect on 
+          <a href="https://github.com/Suzankemigisa" style="color:#9D7FEA">GitHub</a> or connect on 
           <a href="https://www.linkedin.com/in/suzan-kemigisa/" style="color:#9D7FEA">LinkedIn</a>.
         </p>
         <hr style="border-color:#1A1A2A;margin:24px 0"/>
