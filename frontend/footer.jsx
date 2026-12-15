@@ -55,7 +55,7 @@ export default function Footer({ onSecretClick }) {
         {/* Icon-only social links */}
         <div className={styles.icons}>
           <a
-            href="https://github.com/Susankemigisa"
+            href="https://github.com/Suzankemigisa"
             target="_blank"
             rel="noreferrer"
             className={`${styles.iconLink} ${styles.github}`}
