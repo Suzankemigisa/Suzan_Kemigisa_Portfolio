@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import styles from './experience.module.css'
+import Icon from './icons.jsx'
 
 const sections = {
   work: [
@@ -130,39 +131,92 @@ const sections = {
     },
     {
       company: 'TechCrush',
-      period: 'Ongoing',
-      role: 'Project Management',
+      period: '2026',
+      role: 'Project Management — Completed 2026',
       location: 'Online',
       bullets: [
-        'Currently enrolled in a Project Management programme covering modern PM frameworks and tools.',
+        'Completed a Project Management programme covering modern PM frameworks and tools.',
       ],
       tags: ['Project Management', 'Jira', 'Agile', 'Scrum', 'Kanban', 'Trello', 'Asana', 'Microsoft Project', 'Communication', 'Leadership', 'Risk Management'],
     },
     {
       company: 'Digitaley Drive',
-      period: 'Ongoing',
-      role: 'Data Analysis',
+      period: '2026',
+      role: 'Data Analysis — Completed 2026',
       location: 'Online',
       bullets: [
-        'Currently enrolled in a Data Analysis programme covering analytics, visualisation, and business intelligence.',
+        'Completed a Data Analysis programme covering analytics, visualisation, and business intelligence.',
       ],
       tags: ['Data Analysis', 'Excel', 'Google Sheets', 'Tableau', 'Power BI', 'SQL', 'Python (Pandas, Matplotlib, Seaborn)', 'Data Cleaning', 'Data Visualisation', 'Business Intelligence'],
     },
   ],
 }
 
+const VISIBLE_BULLETS = 3
+
+function TimelineItem({ j, index }) {
+  const [open, setOpen] = useState(false)
+  const extra = j.bullets.length - VISIBLE_BULLETS
+  const shown = open ? j.bullets : j.bullets.slice(0, VISIBLE_BULLETS)
+
+  return (
+    <div
+      className={styles.item}
+      style={{ '--i': index }}
+    >
+      <div className={styles.card}>
+        <div className={styles.head}>
+          <span className={styles.company}>{j.company}</span>
+          <span className={styles.period}>{j.period}</span>
+        </div>
+
+        <div className={styles.meta}>
+          <span className={styles.role}>{j.role}</span>
+          {j.location && (
+            <span className={styles.location}>
+              <Icon name="pin" size={13} /> {j.location}
+            </span>
+          )}
+        </div>
+
+        <ul className={styles.bullets}>
+          {shown.map((b, i) => <li key={i}>{b}</li>)}
+        </ul>
+
+        {extra > 0 && (
+          <button
+            type="button"
+            className={styles.more}
+            onClick={() => setOpen(o => !o)}
+            aria-expanded={open}
+          >
+            {open ? 'Show less −' : `Show ${extra} more +`}
+          </button>
+        )}
+
+        <div className={styles.tags}>
+          {j.tags.map(t => <span key={t} className={styles.tag}>{t}</span>)}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function Experience() {
   const [tab, setTab] = useState('work')
+  const tabs = [['work', 'Work Experience'], ['education', 'Education & Training']]
 
   return (
     <section className={styles.section} id="experience">
       <div className="sec-label">Career</div>
       <h2 className="sec-title">Career <em>Timeline</em></h2>
 
-      <div className={styles.tabs}>
-        {[['work', 'Work Experience'], ['education', 'Education & Training']].map(([key, label]) => (
+      <div className={styles.tabs} role="tablist">
+        {tabs.map(([key, label]) => (
           <button
             key={key}
+            role="tab"
+            aria-selected={tab === key}
             className={`${styles.tab} ${tab === key ? styles.tabActive : ''}`}
             onClick={() => setTab(key)}
           >
@@ -171,24 +225,9 @@ export default function Experience() {
         ))}
       </div>
 
-      <div className={styles.timeline}>
-        {sections[tab].map(j => (
-          <div key={j.company + j.role} className={styles.item}>
-            <div className={styles.head}>
-              <span className={styles.company}>{j.company}</span>
-              <span className={styles.period}>{j.period}</span>
-            </div>
-            <div className={styles.role}>{j.role}</div>
-            {j.location && <div className={styles.location}>📍 {j.location}</div>}
-            <ul className={styles.bullets}>
-              {j.bullets.map((b, i) => (
-                <li key={i}>{b}</li>
-              ))}
-            </ul>
-            <div className={styles.tags}>
-              {j.tags.map(t => <span key={t} className="tag">{t}</span>)}
-            </div>
-          </div>
+      <div className={styles.grid} key={tab}>
+        {sections[tab].map((j, i) => (
+          <TimelineItem key={j.company + j.role} j={j} index={i} />
         ))}
       </div>
     </section>

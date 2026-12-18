@@ -1,8 +1,10 @@
+import { useEffect, useRef, useState } from 'react'
 import styles from './skills.module.css'
+import Icon from './icons.jsx'
 
 const categories = [
   {
-    icon: '🤖', color: 'purple', title: 'AI / LLM Engineering',
+    icon: 'bot', color: 'purple', title: 'AI / LLM Engineering',
     skills: [
       { name: 'LangChain / LangGraph',    pct: 95 },
       { name: 'RAG Pipelines',            pct: 90 },
@@ -14,7 +16,7 @@ const categories = [
     ],
   },
   {
-    icon: '⚙️', color: 'gold', title: 'Backend & APIs',
+    icon: 'server', color: 'gold', title: 'Backend & APIs',
     skills: [
       { name: 'Python / FastAPI',          pct: 95 },
       { name: 'Node.js / Express',         pct: 80 },
@@ -26,7 +28,7 @@ const categories = [
     ],
   },
   {
-    icon: '🖥️', color: 'rose', title: 'Frontend',
+    icon: 'monitor', color: 'rose', title: 'Frontend',
     skills: [
       { name: 'React / Next.js',  pct: 88 },
       { name: 'Vue.js',           pct: 78 },
@@ -38,7 +40,7 @@ const categories = [
     ],
   },
   {
-    icon: '🔬', color: 'teal', title: 'ML / Data',
+    icon: 'lab', color: 'teal', title: 'ML / Data',
     skills: [
       { name: 'NLP / HuggingFace',     pct: 83 },
       { name: 'pgvector / ChromaDB',   pct: 85 },
@@ -52,55 +54,89 @@ const categories = [
 
 const toolGroups = [
   {
-    label: 'Dev & Collaboration',
+    label: 'Dev & Collaboration', icon: 'tool',
     tools: ['Git', 'GitHub', 'VS Code', 'Cursor', 'Jira', 'Notion', 'Slack', 'Linear'],
   },
   {
-    label: 'AI & Cloud Platforms',
+    label: 'AI & Cloud Platforms', icon: 'zap',
     tools: ['OpenAI Platform', 'Anthropic Console', 'Vercel', 'Render', 'Supabase', 'LangSmith', 'HuggingFace', 'Docker'],
   },
   {
-    label: 'Data & Productivity',
+    label: 'Data & Productivity', icon: 'chart',
     tools: ['Google Sheets', 'Excel', 'Airtable', 'Postman', 'pgAdmin', 'Figma', 'Trello', 'Zoom'],
   },
 ]
 
+const levelFor = pct => (pct >= 90 ? 'Expert' : pct >= 82 ? 'Advanced' : 'Proficient')
+
 export default function Skills() {
+  const gridRef = useRef(null)
+  const [inView, setInView] = useState(false)
+
+  // Animate bars when the grid scrolls into view
+  useEffect(() => {
+    const el = gridRef.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) { setInView(true); io.disconnect() } },
+      { threshold: 0.15 }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   return (
     <section className={styles.section} id="skills">
       <div className="sec-label">Technical Skills</div>
       <h2 className="sec-title">My <em>Stack</em></h2>
-      <div className={styles.grid}>
-        {categories.map(cat => (
-          <div key={cat.title} className={styles.card}>
-            <div className={styles.head}>
-              <div className={`${styles.icon} ${styles[cat.color]}`}>{cat.icon}</div>
-              <h4 className={styles.catTitle}>{cat.title}</h4>
-            </div>
-            {cat.skills.map(sk => (
-              <div key={sk.name} className={styles.skillRow}>
-                <div className={styles.skillTop}>
-                  <span className={styles.skillName}>{sk.name}</span>
-                  <span className={styles.skillPct}>{sk.pct}%</span>
-                </div>
-                <div className={styles.barBg}>
-                  <div
-                    className={`${styles.bar} ${styles[cat.color]}`}
-                    style={{ width: `${sk.pct}%` }}
-                  />
-                </div>
+
+      <div className={styles.grid} ref={gridRef}>
+        {categories.map((cat, ci) => (
+          <article
+            key={cat.title}
+            className={styles.card}
+            style={{ '--delay': `${ci * 90}ms` }}
+          >
+            <header className={styles.head}>
+              <div className={styles.icon}><Icon name={cat.icon} size={22} /></div>
+              <div className={styles.headText}>
+                <h4 className={styles.catTitle}>{cat.title}</h4>
               </div>
-            ))}
-          </div>
+            </header>
+
+            <div className={styles.skills}>
+              {cat.skills.map((sk, i) => (
+                <div key={sk.name} className={styles.skillRow}>
+                  <div className={styles.skillTop}>
+                    <span className={styles.skillName}>{sk.name}</span>
+                    <span className={styles.level}>{levelFor(sk.pct)}</span>
+                  </div>
+                  <div className={styles.barBg} role="progressbar" aria-valuenow={sk.pct} aria-valuemin={0} aria-valuemax={100} aria-label={sk.name}>
+                    <div
+                      className={styles.bar}
+                      style={{
+                        width: inView ? `${sk.pct}%` : '0%',
+                        transitionDelay: `${ci * 90 + i * 70}ms`,
+                      }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </article>
         ))}
       </div>
 
       <div className={styles.toolsSection}>
-        <div className={styles.toolsLabel}>Tools &amp; Platforms</div>
+        <div className={styles.toolsHeader}>
+          <h3 className={styles.toolsTitle}>Tools <em>&amp;</em> Platforms</h3>
+        </div>
         <div className={styles.toolsGrid}>
           {toolGroups.map(group => (
             <div key={group.label} className={styles.toolGroup}>
-              <div className={styles.toolGroupLabel}>{group.label}</div>
+              <div className={styles.toolGroupHead}>
+                <span className={styles.toolGroupLabel}>{group.label}</span>
+              </div>
               <div className={styles.toolPills}>
                 {group.tools.map(t => (
                   <span key={t} className={styles.toolPill}>{t}</span>
