@@ -10,31 +10,32 @@
   gap: 1.2rem;
 }
 .card {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  background: var(--s2);
+  border: 2px solid var(--border2);
+  border-radius: 20px;
   padding: 1.6rem;
   transition: border-color 0.2s;
 }
-.card:hover { border-color: rgba(157,127,234,0.25); }
+.card:hover { border-color: var(--gold); }
 .head { display: flex; align-items: center; gap: 10px; margin-bottom: 1.3rem; }
 .icon {
   width: 36px; height: 36px;
   border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
   font-size: 1rem; flex-shrink: 0;
+  color: var(--text);
 }
-.icon.purple  { background: rgba(157,127,234,0.12); }
-.icon.gold    { background: rgba(240,192,96,0.1); }
-.icon.rose    { background: rgba(232,126,161,0.1); }
-.icon.teal    { background: rgba(45,212,191,0.1); }
+.icon.purple  { background: rgba(82,113,201,0.14); }
+.icon.gold    { background: rgba(82,113,201,0.14); }
+.icon.rose    { background: rgba(232,126,161,0.14); }
+.icon.teal    { background: rgba(45,212,191,0.14); }
 
 .catTitle {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
+  font-family: var(--font-ui);
+  font-size: 1.3rem;
+  font-weight: 400;
   color: var(--text);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
 }
 .skillRow { margin-bottom: 12px; }
 .skillRow:last-child { margin-bottom: 0; }
@@ -58,6 +59,7 @@
 .bar.teal   { background: linear-gradient(90deg, #0D9488,        var(--teal)); }
 
 @media (max-width: 768px) { .section { padding: 4rem 1.5rem; } }
+
 /* Tools section */
 .toolsSection {
   margin-top: 3.5rem;
@@ -65,7 +67,8 @@
   border-top: 1px solid var(--border);
 }
 .toolsLabel {
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gold);
@@ -77,44 +80,26 @@
 .toolsLabel::before {
   content: '';
   display: inline-block;
-  width: 20px; height: 1px;
+  width: 20px; height: 2px;
   background: var(--gold);
-  opacity: 0.5;
 }
 .toolsGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.2rem;
 }
-.toolGroup {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1.3rem 1.5rem;
-}
-.toolGroupLabel {
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.9rem;
-}
+.toolGroup { background: var(--s1); border: 1px solid var(--border2); border-radius: 14px; padding: 1.3rem 1.5rem; }
+.toolGroupLabel { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted2); margin-bottom: 0.9rem; }
 .toolPills {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
 }
 .toolPill {
-  font-size: 11px;
-  color: var(--teal);
-  background: rgba(45,212,191,0.07);
-  border: 1px solid rgba(45,212,191,0.18);
-  padding: 4px 11px;
-  border-radius: 100px;
-  letter-spacing: 0.03em;
-  transition: background 0.2s, border-color 0.2s;
+  font-size: 12.5px; font-weight: 500;
+  color: var(--text); background: var(--s2);
+  border: 1px solid var(--border2);
+  padding: 5px 13px; border-radius: 100px;
+  transition: background 0.2s, color 0.2s;
 }
-.toolPill:hover {
-  background: rgba(45,212,191,0.14);
-  border-color: rgba(45,212,191,0.35);
-}
+.toolPill:hover { background: var(--blue); color: #fff; border-color: var(--blue); }

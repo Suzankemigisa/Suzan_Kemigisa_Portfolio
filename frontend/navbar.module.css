@@ -42,12 +42,12 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--muted);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 17px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 400;
   transition: color 0.2s;
   position: relative;
   padding-bottom: 2px;
@@ -56,12 +56,12 @@
   content: '';
   position: absolute;
   bottom: -2px; left: 0; right: 0;
-  height: 1px;
+  height: 2px;
   background: var(--gold);
   transform: scaleX(0);
   transition: transform 0.25s ease;
 }
-.link:hover { color: var(--text); }
+.link:hover { color: var(--gold); }
 .link:hover::after { transform: scaleX(1); }
 .linkActive { color: var(--gold) !important; }
 .linkActive::after { transform: scaleX(1) !important; }
@@ -76,7 +76,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted2);
   letter-spacing: 0.05em;
   font-family: 'DM Sans', sans-serif;
@@ -97,7 +97,7 @@
 .themeBtn {
   background: var(--s2);
   border: 1px solid var(--border2);
-  border-radius: 8px;
+  border-radius: 50%;
   width: 34px; height: 34px;
   display: flex;
   align-items: center;
@@ -110,21 +110,21 @@
 .themeBtn:hover {
   background: var(--s3);
   color: var(--gold);
-  border-color: rgba(240,192,96,0.3);
+  border-color: rgba(255,226,59,0.3);
   transform: rotate(15deg);
 }
 
 /* Hire me button */
 .hirebtn {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  font-family: var(--font-ui);
+  font-size: 17px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-weight: 700;
-  color: var(--bg);
+  font-weight: 400;
+  color: #111;
   background: var(--gold);
-  padding: 7px 18px;
-  border-radius: 3px;
+  padding: 8px 22px;
+  border-radius: 999px;
   border: none;
   cursor: pointer;
   transition: filter 0.2s, transform 0.15s;

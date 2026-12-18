@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import styles from './hero.module.css'
 import { useAdmin } from './app.jsx'
+import Icon from './icons.jsx'
 
 // ── Static public assets ────────────────────────────────────────────────────
 // Files live in frontend/public/ — no backend needed
@@ -36,10 +37,11 @@ export default function Hero() {
           <PulseDot color="#4ADE80" />
           Software &amp; AI Engineer · Open to Opportunities
         </div>
-        <h1 className={styles.name}>
-          Kemigisa<br />
-          <em>Suzan</em>
+        <h1 className={styles.headline}>
+          Software<br />&amp; AI
         </h1>
+        <p className={styles.greet}>Hi, I'm Kemigisa Suzan</p>
+
         <p className={styles.tagline}>
           Building intelligent software — from model to product
         </p>
@@ -65,30 +67,24 @@ export default function Hero() {
             <span className={styles.waBlink} />
           </a>
           <a href={CV_SRC} download="Kemigisa_Suzan_CV.pdf" className="btn-ghost">
-            📄 Download CV
+            <Icon name="file" size={16} style={{ verticalAlign: '-3px', marginRight: 6 }} />
+            Download CV
           </a>
+        </div>
+      </div>
+
+      {/* Center */}
+      <div className={`${styles.center} reveal`}>
+        <span className={styles.blob} aria-hidden="true" />
+        <span className={styles.dots} aria-hidden="true" />
+        <div className={styles.photoFrame}>
+          <img src={PHOTO_SRC} alt="Kemigisa Suzan" className={styles.photoImg} />
         </div>
       </div>
 
       {/* Right */}
       <div className={`${styles.right} reveal-right`}>
-
-        {/* Photo card */}
-        <div className={styles.photoCard}>
-          <div className={styles.photoRing}>
-            <img
-              src={PHOTO_SRC}
-              alt="Kemigisa Suzan"
-              className={styles.photoImg}
-            />
-          </div>
-          <div className={styles.photoMeta}>
-            <div className={styles.photoName}>Kemigisa Suzan</div>
-            <div className={styles.photoTitle}>
-              <PulseDot color="#4ADE80" /> Software &amp; AI Engineer
-            </div>
-          </div>
-        </div>
+        <h2 className={styles.headline}>Engineer</h2>
 
         <div className={styles.cardsRow}>
           {stats.map(s => (
@@ -109,7 +105,7 @@ export default function Hero() {
         </div>
 
         <div className={styles.locCard}>
-          <span>📍</span>
+          <Icon name="pin" size={20} />
           <div>
             <div className={styles.locCity}>Kampala, Uganda</div>
             <div className={styles.locSub}>Open to on-site, hybrid &amp; remote roles</div>
