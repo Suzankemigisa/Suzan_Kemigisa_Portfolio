@@ -24,8 +24,8 @@
   background: transparent;
   border: none;
   padding: 0;
-  font-family: 'Instrument Serif', serif;
-  font-size: 1.1rem;
+  font-family: var(--font-ui);
+  font-size: 1.4rem;
   color: var(--text);
   cursor: default; /* no pointer — visitors won't suspect it's clickable */
   text-align: left;
@@ -82,7 +82,7 @@
 }
 
 /* Per-platform hover colours */
-.github:hover   { color: var(--text);    border-color: var(--purple); background: rgba(157,127,234,0.08); }
+.github:hover   { color: var(--text);    border-color: var(--purple); background: rgba(255,255,255,0.08); }
 .linkedin:hover { color: #0A66C2;        border-color: rgba(10,102,194,0.5); background: rgba(10,102,194,0.07); }
 .email:hover    { color: var(--teal);    border-color: rgba(45,212,191,0.4); background: rgba(45,212,191,0.07); }
 .whatsapp:hover { color: #25D366;        border-color: rgba(37,211,102,0.4); background: rgba(37,211,102,0.07); }

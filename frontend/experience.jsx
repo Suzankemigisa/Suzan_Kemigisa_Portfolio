@@ -90,9 +90,9 @@ const sections = {
     },
     {
       company: 'Turing College',
-      period: '2025 – July 202',
+      period: '2025 – July 2026',
       role: 'Software and AI Engineering Programme',
-      location: 'Online · Expected completion 2026',
+      location: 'Online',
       bullets: [
         'Intensive programme covering core programming, AI engineering, and real-world software development.',
         'Key areas: Python, data structures, algorithms, OOP, version control, APIs, and testing.',

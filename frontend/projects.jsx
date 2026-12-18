@@ -1,34 +1,35 @@
 import { useState, useEffect } from 'react'
 import styles from './projects.module.css'
 import { useAdmin } from './app.jsx'
+import Icon from './icons.jsx'
 
 const BASE_PROJECTS = [
   {
-    icon: '🩺', color: 'gold', featured: true,
+    icon: 'health', color: 'gold', featured: true,
     title: 'Larson Clinical Audit System',
     desc: 'Multi-tenant clinical audit platform for healthcare organisations: configurable audit forms, findings and follow-up tracking, support tickets, branded PDF/Excel reports, and role-based access. Led the UI redesign across setup, reports, activity dashboards, and login, using a consistent design system and reusable components.',
     stack: ['Remix', 'React', 'TypeScript', 'Tailwind CSS', 'Radix UI', 'Prisma', 'PostgreSQL', 'Recharts'],
   },
   {
-    icon: '⚡', color: 'purple',
+    icon: 'zap', color: 'purple',
     title: 'Ronexa Carelon',
     desc: 'Prior-authorisation platform with a Remix operations UI and a FastAPI backend. Restate-driven workers automate submissions to the Carelon provider portal. Contributed to the platform as part of the Reveloop team.',
     stack: ['Remix', 'FastAPI', 'Restate', 'Playwright', 'MongoDB', 'PostgreSQL', 'LLM Orchestration'],
   },
   {
-    icon: '🔗', color: 'teal',
+    icon: 'link', color: 'teal',
     title: 'Ronexa Cohere',
     desc: 'Sister prior-authorisation platform for the Cohere provider portal, with the same durable-workflow and portal-automation architecture. Contributed to the platform as part of the Reveloop team.',
     stack: ['Remix', 'FastAPI', 'Restate', 'Playwright', 'MongoDB', 'PostgreSQL', 'LLM Orchestration'],
   },
   {
-    icon: '🏥', color: 'rose',
+    icon: 'health', color: 'rose',
     title: 'WellMed Prior-Auth Automation',
     desc: 'Prior-authorisation automation built on a reusable portal-automation framework: HAR-compiled portal contracts, a deterministic executor, Restate durable workflows, a MongoDB case store, and email alerts on case failure. Contributed to the framework and the WellMed workflow as part of the Reveloop team.',
     stack: ['Python', 'Restate', 'MongoDB', 'Playwright', 'LLM Orchestration', 'Microsoft Graph'],
   },
   {
-    icon: '💎',
+    icon: 'gem',
     color: 'gold',
     featured: true,
     title: 'FinAdvisor AI',
@@ -38,7 +39,7 @@ const BASE_PROJECTS = [
     live: 'https://finadvisor-ai-app-two.vercel.app',
   },
   {
-    icon: '🎤',
+    icon: 'mic',
     color: 'purple',
     title: 'Voxel App',
     desc: 'A voice-first application for transport and navigation built for people with speech impairments. Leverages modern speech APIs combined with intelligent backend logic for real-time interaction.',
@@ -46,7 +47,7 @@ const BASE_PROJECTS = [
     github: 'https://github.com/Susankemigisa/Voxel-App',
   },
   {
-    icon: '🪑',
+    icon: 'chair',
     color: 'rose',
     title: 'Mayondo Wood & Furniture',
     desc: 'End-to-end business management system for a furniture shop — inventory, sales, customer records, and reporting. A full production internal tool built for a real Ugandan business client.',
@@ -54,7 +55,7 @@ const BASE_PROJECTS = [
     github: 'https://github.com/Susankemigisa/project-mwf',
   },
   {
-    icon: '🧠',
+    icon: 'brain',
     color: 'teal',
     title: 'AI Interview Practice App',
     desc: 'Streamlit-based interview coach powered by OpenAI GPT. Features 5 prompt engineering techniques, adaptive difficulty, interviewer personas, real-time cost tracking, and STAR method feedback analysis.',
@@ -62,7 +63,7 @@ const BASE_PROJECTS = [
     github: 'https://github.com/Susankemigisa',
   },
   {
-    icon: '📊',
+    icon: 'chart',
     color: 'muted',
     title: 'AI Reporter',
     desc: 'Automated report generation system — fetches live crypto data via CoinCap, writes professional summaries using GPT-4.1-mini, and emails them via SMTP. Full pytest coverage with mocked external dependencies.',
@@ -70,7 +71,7 @@ const BASE_PROJECTS = [
     github: 'https://github.com/TuringCollegeSubmissions/ksusan-SAE.2.5',
   },
   {
-    icon: '💬',
+    icon: 'chat',
     color: 'gold',
     title: 'Chatbot Platform',
     desc: 'Configurable chatbot infrastructure supporting context-aware multi-turn conversations, persona injection, and evaluation via LangSmith tracing.',
@@ -113,7 +114,7 @@ function AddProjectModal({ onAdd, onClose }) {
       return
     }
     const project = {
-      icon: form.icon.trim() || '🔧',
+      icon: form.icon.trim() || 'tool',
       color: form.color,
       featured: form.featured,
       title: form.title.trim(),
@@ -158,8 +159,11 @@ function AddProjectModal({ onAdd, onClose }) {
 
         <div className={styles.formRow2}>
           <div>
-            <label className={styles.formLabel}>Icon (emoji)</label>
-            <input className={styles.formInput} value={form.icon} onChange={e => set('icon', e.target.value)} placeholder="🚀" style={{ maxWidth: 80 }} />
+            <label className={styles.formLabel}>Icon name</label>
+            <input className={styles.formInput} value={form.icon} onChange={e => set('icon', e.target.value)} placeholder="zap" list="icon-names" />
+            <datalist id="icon-names">
+              {['bot','server','monitor','lab','gem','mic','chair','brain','chart','chat','tool','zap','link','health','mail'].map(n => <option key={n} value={n} />)}
+            </datalist>
           </div>
           <div>
             <label className={styles.formLabel}>Colour Theme</label>
@@ -275,15 +279,11 @@ export default function Projects() {
             key={p.title + (p.addedAt || '')}
             className={`${styles.card} ${p.featured ? styles.featured : ''}`}
           >
-            <div className={styles.top}>
-              <div className={`${styles.icon} ${styles[p.color]}`}>{p.icon}</div>
+            <div className={styles.banner}>
+              {p.image ? <img src={p.image} alt="" /> : <Icon name={p.icon} size={44} />}
               <div className={styles.links}>
-                {p.github && (
-                  <a href={p.github} target="_blank" rel="noreferrer" className={styles.link}>GitHub ↗</a>
-                )}
-                {p.live && (
-                  <a href={p.live} target="_blank" rel="noreferrer" className={styles.link}>Live ↗</a>
-                )}
+                {p.github && <a href={p.github} target="_blank" rel="noreferrer" className={styles.link}>GitHub ↗</a>}
+                {p.live && <a href={p.live} target="_blank" rel="noreferrer" className={styles.link}>Live ↗</a>}
               </div>
             </div>
             {p.featured && <div className={styles.featBadge}>Featured Project</div>}

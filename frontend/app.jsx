@@ -135,14 +135,14 @@ const modalStyles = `
   }
   .admin-modal-icon {
     width: 44px; height: 44px;
-    background: rgba(240,192,96,0.1);
-    border: 1px solid rgba(240,192,96,0.2);
+    background: rgba(255,226,59,0.1);
+    border: 1px solid rgba(255,226,59,0.2);
     border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
     font-size: 1.2rem; margin-bottom: 1.2rem;
   }
   .admin-modal-title {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-display);
     font-size: 1.3rem; font-weight: 400;
     color: var(--text); margin-bottom: .3rem;
   }
@@ -207,7 +207,7 @@ const modalStyles = `
     padding: 11px 20px; border-radius: 6px; z-index: 9999;
     display: flex; align-items: center; gap: 8px;
     animation: fadeInUp .3s ease;
-    box-shadow: 0 4px 24px rgba(240,192,96,0.25);
+    box-shadow: 0 4px 24px rgba(255,226,59,0.25);
   }
   @keyframes shake {
     0%,100%{ transform:translateX(0) }
