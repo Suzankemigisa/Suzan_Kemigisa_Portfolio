@@ -210,6 +210,7 @@ function AddProjectModal({ onAdd, onClose }) {
 
 // ─── Projects section ──────────────────────────────────────────────────────────
 export default function Projects() {
+  const MAX_TAGS = 5
   const isAdmin = useAdmin()
   const [extras, setExtras] = useState(loadExtra)
   const [showModal, setShowModal] = useState(false)
@@ -283,8 +284,9 @@ export default function Projects() {
             {p.featured && <div className={styles.featBadge}>Featured Project</div>}
             <h3 className={styles.title}>{p.title}</h3>
             <p className={styles.desc}>{p.desc}</p>
-            <div className={styles.stack}>
-              {p.stack.map(s => <span key={s} className={styles.stackTag}>{s}</span>)}
+            <div className={styles.stack} title={p.stack.join(', ')}>
+              {p.stack.slice(0, MAX_TAGS).map(s => <span key={s} className={styles.stackTag}>{s}</span>)}
+              {p.stack.length > MAX_TAGS && <span className={styles.stackMore}>+{p.stack.length - MAX_TAGS}</span>}
             </div>
           </div>
         ))}
