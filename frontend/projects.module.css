@@ -36,7 +36,7 @@
 /* Card visual header */
 .banner {
   position: relative;
-  height: 140px;
+  height: 190px;
   margin: -1.8rem -1.8rem 0.4rem;
   display: flex; align-items: center; justify-content: center;
   background: linear-gradient(135deg, #3F5CB0, #5271C9);
