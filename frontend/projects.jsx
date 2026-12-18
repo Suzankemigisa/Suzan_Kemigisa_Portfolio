@@ -6,24 +6,28 @@ import Icon from './icons.jsx'
 const BASE_PROJECTS = [
   {
     icon: 'health', color: 'gold', featured: true,
+    image: '/projects/larson.webp',
     title: 'Larson Clinical Audit System',
     desc: 'Multi-tenant clinical audit platform for healthcare organisations: configurable audit forms, findings and follow-up tracking, support tickets, branded PDF/Excel reports, and role-based access. Led the UI redesign across setup, reports, activity dashboards, and login, using a consistent design system and reusable components.',
     stack: ['Remix', 'React', 'TypeScript', 'Tailwind CSS', 'Radix UI', 'Prisma', 'PostgreSQL', 'Recharts'],
   },
   {
     icon: 'zap', color: 'purple',
+    image: '/projects/carelon.webp',
     title: 'Ronexa Carelon',
     desc: 'Prior-authorisation platform with a Remix operations UI and a FastAPI backend. Restate-driven workers automate submissions to the Carelon provider portal. Contributed to the platform as part of the Reveloop team.',
     stack: ['Remix', 'FastAPI', 'Restate', 'Playwright', 'MongoDB', 'PostgreSQL', 'LLM Orchestration'],
   },
   {
     icon: 'link', color: 'teal',
+    image: '/projects/cohere.webp',
     title: 'Ronexa Cohere',
     desc: 'Sister prior-authorisation platform for the Cohere provider portal, with the same durable-workflow and portal-automation architecture. Contributed to the platform as part of the Reveloop team.',
     stack: ['Remix', 'FastAPI', 'Restate', 'Playwright', 'MongoDB', 'PostgreSQL', 'LLM Orchestration'],
   },
   {
     icon: 'health', color: 'rose',
+    image: '/projects/wellmed.webp',
     title: 'WellMed Prior-Auth Automation',
     desc: 'Prior-authorisation automation built on a reusable portal-automation framework: HAR-compiled portal contracts, a deterministic executor, Restate durable workflows, a MongoDB case store, and email alerts on case failure. Contributed to the framework and the WellMed workflow as part of the Reveloop team.',
     stack: ['Python', 'Restate', 'MongoDB', 'Playwright', 'LLM Orchestration', 'Microsoft Graph'],
@@ -32,6 +36,7 @@ const BASE_PROJECTS = [
     icon: 'gem',
     color: 'gold',
     featured: true,
+    image: '/projects/finadvisor.webp',
     title: 'FinAdvisor AI',
     desc: 'Full-stack AI financial advisor with a LangGraph agent, 32 tool plugins, RAG document search, streaming chat via SSE, Human-in-the-Loop confirmation, 4 LLM providers (OpenAI, Claude, Gemini, Llama), and 17-language support including Luganda and Swahili.',
     stack: ['LangGraph', 'FastAPI', 'Next.js 16', 'pgvector', 'Supabase', 'SSE', 'OpenAI', 'Claude', 'Gemini', 'Llama', 'Python', 'TypeScript', 'LangChain', 'Pydantic', 'PostgreSQL', 'Docker', 'Vercel'],
@@ -41,6 +46,7 @@ const BASE_PROJECTS = [
   {
     icon: 'mic',
     color: 'purple',
+    image: '/projects/voxel.webp',
     title: 'Voxel App',
     desc: 'A voice-first application for transport and navigation built for people with speech impairments. Leverages modern speech APIs combined with intelligent backend logic for real-time interaction.',
     stack: ['Voice AI', 'Python', 'React', 'Speech APIs', 'FastAPI', 'OpenAI', 'Whisper', 'Vercel', 'TTS'],
@@ -49,6 +55,7 @@ const BASE_PROJECTS = [
   {
     icon: 'chair',
     color: 'rose',
+    image: '/projects/mayondo.webp',
     title: 'Mayondo Wood & Furniture',
     desc: 'End-to-end business management system for a furniture shop — inventory, sales, customer records, and reporting. A full production internal tool built for a real Ugandan business client.',
     stack: ['React', 'Python', 'PostgreSQL', 'FastAPI'],
@@ -57,25 +64,10 @@ const BASE_PROJECTS = [
   {
     icon: 'brain',
     color: 'teal',
+    image: '/projects/interview.webp',
     title: 'AI Interview Practice App',
     desc: 'Streamlit-based interview coach powered by OpenAI GPT. Features 5 prompt engineering techniques, adaptive difficulty, interviewer personas, real-time cost tracking, and STAR method feedback analysis.',
     stack: ['Python', 'Streamlit', 'OpenAI', 'Pydantic'],
-    github: 'https://github.com/Susankemigisa',
-  },
-  {
-    icon: 'chart',
-    color: 'muted',
-    title: 'AI Reporter',
-    desc: 'Automated report generation system — fetches live crypto data via CoinCap, writes professional summaries using GPT-4.1-mini, and emails them via SMTP. Full pytest coverage with mocked external dependencies.',
-    stack: ['Python', 'OpenAI', 'SMTP', 'pytest', 'CoinCap API'],
-    github: 'https://github.com/TuringCollegeSubmissions/ksusan-SAE.2.5',
-  },
-  {
-    icon: 'chat',
-    color: 'gold',
-    title: 'Chatbot Platform',
-    desc: 'Configurable chatbot infrastructure supporting context-aware multi-turn conversations, persona injection, and evaluation via LangSmith tracing.',
-    stack: ['Python', 'LangChain', 'Streamlit', 'LangSmith'],
     github: 'https://github.com/Susankemigisa',
   },
 ]
@@ -280,7 +272,9 @@ export default function Projects() {
             className={`${styles.card} ${p.featured ? styles.featured : ''}`}
           >
             <div className={styles.banner}>
-              {p.image ? <img src={p.image} alt="" /> : <Icon name={p.icon} size={44} />}
+              {p.image
+                ? <img src={p.image} alt={p.title} loading="lazy" />
+                : <Icon name={p.icon} size={44} />}
               <div className={styles.links}>
                 {p.github && <a href={p.github} target="_blank" rel="noreferrer" className={styles.link}>GitHub ↗</a>}
                 {p.live && <a href={p.live} target="_blank" rel="noreferrer" className={styles.link}>Live ↗</a>}
